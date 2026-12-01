@@ -199,6 +199,54 @@ const createUserIcon = () => {
   return wrapper;
 };
 
+let reviewModal;
+let reviewModalReturnFocus;
+
+const ensureReviewModal = () => {
+  if (reviewModal) return reviewModal;
+
+  reviewModal = document.createElement('dialog');
+  reviewModal.className = 'review-modal';
+  reviewModal.setAttribute('aria-labelledby', 'review-modal-author');
+  reviewModal.innerHTML = `
+    <div class="review-modal-panel">
+      <button class="review-modal-close" type="button" aria-label="Fechar avaliação">×</button>
+      <div class="review-modal-author">
+        <span class="review-user-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-5 0-8 2.5-8 5.5V21h16v-1.5C20 16.5 17 14 12 14Z" /></svg></span>
+        <div><strong id="review-modal-author"></strong><span class="review-stars" role="img"></span></div>
+      </div>
+      <blockquote><p></p></blockquote>
+      <p class="review-source-label">Avaliação publicada no Google</p>
+    </div>`;
+  document.body.append(reviewModal);
+
+  reviewModal.querySelector('.review-modal-close')?.addEventListener('click', () => reviewModal.close());
+  reviewModal.addEventListener('click', (event) => {
+    if (event.target === reviewModal) reviewModal.close();
+  });
+  reviewModal.addEventListener('close', () => {
+    document.body.classList.remove('review-modal-open');
+    reviewModalReturnFocus?.focus();
+    reviewModalReturnFocus = null;
+  });
+
+  return reviewModal;
+};
+
+const openReviewModal = (review, returnFocus) => {
+  const modal = ensureReviewModal();
+  const name = modal.querySelector('#review-modal-author');
+  const stars = modal.querySelector('.review-stars');
+  const text = modal.querySelector('blockquote p');
+  name.textContent = review.author;
+  stars.textContent = '★'.repeat(review.rating);
+  stars.setAttribute('aria-label', `${review.rating} de 5 estrelas`);
+  text.textContent = review.text;
+  reviewModalReturnFocus = returnFocus;
+  document.body.classList.add('review-modal-open');
+  modal.showModal();
+};
+
 const createReviewCard = (review) => {
   const card = document.createElement('article');
   card.className = 'review-card';
@@ -222,12 +270,26 @@ const createReviewCard = (review) => {
   const text = document.createElement('p');
   text.textContent = review.text || 'Avaliação de 5 estrelas, sem comentário.';
   if (!review.text) text.className = 'review-no-comment';
+  if (review.expandInModal) text.classList.add('review-card-excerpt');
   quote.append(text);
+
+  let readMore;
+  if (review.expandInModal) {
+    readMore = document.createElement('button');
+    readMore.className = 'review-read-more';
+    readMore.type = 'button';
+    readMore.textContent = 'Ler mais';
+    readMore.setAttribute('aria-haspopup', 'dialog');
+    readMore.setAttribute('aria-label', `Ler avaliação completa de ${review.author}`);
+    readMore.addEventListener('click', () => openReviewModal(review, readMore));
+  }
 
   const source = document.createElement('p');
   source.className = 'review-source-label';
   source.textContent = 'Avaliação publicada no Google';
-  card.append(author, quote, source);
+  card.append(author, quote);
+  if (readMore) card.append(readMore);
+  card.append(source);
   return card;
 };
 
