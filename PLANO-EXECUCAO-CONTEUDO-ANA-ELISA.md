@@ -49,7 +49,7 @@ Objetivo: fazer o resumo refletir os eixos clínico, psicossocial, formativo e e
 
 Proposta de texto para a chamada principal:
 
-> 24 anos de experiência em Terapia Ocupacional, com atuação em neurologia adulta e infantil, autismo e neurodesenvolvimento, saúde mental e reabilitação psicossocial, além de ações formativas e consultivas para pessoas, instituições e empresas.
+> 24 anos de experiência em Terapia Ocupacional, com atuação em neurologia adulto e infantil, autismo e neurodesenvolvimento, saúde mental e reabilitação psicossocial, além de ações formativas e consultivas para pessoas, instituições e empresas.
 
 Proposta de texto para o parágrafo complementar:
 
@@ -61,7 +61,7 @@ Etiquetas a preservar:
 
 - Integração Sensorial de Ayres®
 - Autismo e neurodesenvolvimento
-- Neurologia adulta — correção gramatical do atual “Neurologia adulto”
+- Neurologia adulto — correção gramatical do atual “Neurologia adulto”
 - Neurologia infantil
 - Saúde mental
 - Orientação Parental
@@ -111,10 +111,10 @@ Trecho afetado: `colaboradores.html`, linhas 335–388.
 
 O acordeão passará de quatro para oito blocos. A numeração será refeita de `01` a `08`.
 
-#### 01 — Neurologia adulta
+#### 01 — Neurologia adulto
 
 - Preservar o conteúdo clínico atual das linhas 339–346.
-- Corrigir “Neurologia adulto” para “Neurologia adulta”.
+- Corrigir “Neurologia adulto” para “Neurologia adulto”.
 - Manter retorno ao trabalho como objetivo possível da reabilitação neurológica; isso não substituirá o novo serviço empresarial.
 
 #### 02 — Neurologia infantil
