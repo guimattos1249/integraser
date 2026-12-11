@@ -11,8 +11,11 @@ Confira estes arquivos após a troca:
 
 - `index.html`
 - `colaboradores.html`
-- `identidade-corporativa.html`
+- `servicos.html`
+- `quem-somos.html`
 - `robots.txt`
 - `sitemap.xml`
 
 Depois da publicação, valide o sitemap e envie sua URL no Google Search Console. O domínio `.example` é reservado para documentação e não aponta para um site real.
+
+A rota `identidade-corporativa.html` é mantida apenas como compatibilidade e aponta para `quem-somos.html`; não deve entrar no sitemap.

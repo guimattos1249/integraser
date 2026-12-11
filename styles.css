@@ -265,6 +265,20 @@ html.js .reveal.visible { opacity: 1; transform: none; }
 .specialty-card.reveal { transition: opacity .7s ease, transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease; }
 .specialty-card.reveal.visible:hover, .specialty-card.reveal.visible:focus-within { transform: translateY(-7px); }
 
+.outreach { background: #f0f8f5; }
+.outreach-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.outreach-card { display: flex; min-height: 360px; flex-direction: column; align-items: flex-start; padding: clamp(32px, 4vw, 52px); border: 1px solid rgba(18,95,87,.1); border-radius: 30px; background: var(--white); box-shadow: 0 20px 50px rgba(18,95,87,.08); }
+.outreach-card h3 { margin: 0 0 18px; font: 400 clamp(2rem, 3.2vw, 3rem)/1.08 Georgia, serif; color: var(--green-900); }
+.outreach-card p { margin: 0 0 30px; color: var(--muted); }
+.outreach-card .button { margin-top: auto; }
+.sensory-signs { margin: 28px 0; padding: 24px; border-left: 4px solid var(--terracotta); border-radius: 0 18px 18px 0; background: var(--green-100); }
+.sensory-signs h3 { margin: 0 0 12px; font: 400 1.5rem/1.2 Georgia, serif; }
+.sensory-signs ul { margin: 0 0 12px; padding-left: 20px; }
+.sensory-signs p { margin: 0; }
+.contact-actions a:not(.button) { color: inherit; }
+.contact-actions .button-light { color: var(--green-900); }
+.contact-actions .button-light:hover, .contact-actions .button-light:focus-visible { color: var(--white); }
+
 @media (min-width: 1021px) and (max-width: 1399px) {
   .brand { width: 190px; }
   .main-nav { gap: 16px; font-size: .84rem; }
@@ -371,6 +385,8 @@ html.js .reveal.visible { opacity: 1; transform: none; }
   .specialty-grid { width: 100%; max-width: 100%; min-width: 0; display: flex; gap: 14px; margin: 0; padding: 4px 0 22px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; touch-action: pan-x; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .specialty-grid::-webkit-scrollbar { display: none; }
   .specialty-card { flex: 0 0 calc(100% - 24px); width: auto; max-width: calc(100% - 24px); min-width: 0; min-height: 340px; padding: 28px 24px; overflow: hidden; scroll-snap-align: start; }
+  .outreach-grid { grid-template-columns: 1fr; }
+  .outreach-card { min-height: 0; padding: 30px 24px; }
   .scope-note { margin-top: 10px; text-align: left; }
   .approach { padding-top: 62px; }
   .approach-grid { gap: 36px; }

@@ -175,6 +175,39 @@ accordionItems.forEach((detail) => {
   });
 });
 
+const serviceGrids = [...document.querySelectorAll('.service-grid')];
+
+const serviceGridHasTwoColumns = (grid) =>
+  getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length === 2;
+
+const openServiceCardRow = (grid, sourceCard) => {
+  if (!sourceCard.open || !serviceGridHasTwoColumns(grid)) return;
+
+  const cards = [...grid.querySelectorAll(':scope > .service-card')];
+  const sourceIndex = cards.indexOf(sourceCard);
+  if (sourceIndex < 0) return;
+
+  const rowStart = Math.floor(sourceIndex / 2) * 2;
+  cards.slice(rowStart, rowStart + 2).forEach((card) => {
+    card.open = true;
+  });
+};
+
+const syncOpenServiceRows = () => {
+  serviceGrids.forEach((grid) => {
+    [...grid.querySelectorAll(':scope > .service-card[open]')].forEach((card) => openServiceCardRow(grid, card));
+  });
+};
+
+serviceGrids.forEach((grid) => {
+  grid.querySelectorAll(':scope > .service-card').forEach((card) => {
+    card.addEventListener('toggle', () => openServiceCardRow(grid, card));
+  });
+});
+
+syncOpenServiceRows();
+window.addEventListener('resize', syncOpenServiceRows);
+
 const year = document.querySelector('[data-year]');
 if (year) year.textContent = new Date().getFullYear();
 

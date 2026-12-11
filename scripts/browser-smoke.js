@@ -1,12 +1,12 @@
-const puppeteer = require(process.argv[2]);
+const { chromium } = require(process.argv[2]);
 
 const baseUrl = process.argv[3] || 'http://127.0.0.1:8765';
 const chromePath = process.argv[4] || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const pages = ['index.html', 'colaboradores.html', 'identidade-corporativa.html'];
+const pages = ['index.html', 'servicos.html', 'colaboradores.html', 'quem-somos.html'];
 const failures = [];
 
 (async () => {
-const browser = await puppeteer.launch({
+const browser = await chromium.launch({
   executablePath: chromePath,
   headless: true,
   args: ['--no-sandbox', '--disable-gpu'],
@@ -15,7 +15,7 @@ const browser = await puppeteer.launch({
 try {
   for (const file of pages) {
     const page = await browser.newPage();
-    await page.setViewport({ width: 320, height: 800, deviceScaleFactor: 1 });
+    await page.setViewportSize({ width: 320, height: 800 });
     await page.goto(`${baseUrl}/${file}`, { waitUntil: 'networkidle0' });
     await page.evaluate(async () => {
       for (let top = 0; top < document.documentElement.scrollHeight; top += 600) {
@@ -57,7 +57,7 @@ try {
   }
 
   const page = await browser.newPage();
-  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseUrl}/index.html`, { waitUntil: 'networkidle0' });
 
   await page.click('[data-menu-toggle]');
@@ -93,6 +93,17 @@ try {
   const afterFaq = await firstFaq.evaluate((detail) => detail.open);
   if (beforeFaq === afterFaq) failures.push('accordion: Enter não alternou o primeiro item');
 
+  await page.goto(`${baseUrl}/servicos.html`, { waitUntil: 'networkidle0' });
+  const firstService = await page.$('.service-card');
+  await firstService.$('summary').then((summary) => summary.focus());
+  const beforeService = await firstService.evaluate((detail) => detail.open);
+  await page.keyboard.press('Enter');
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  const afterService = await firstService.evaluate((detail) => detail.open);
+  if (beforeService === afterService) failures.push('serviços: Enter não alternou o primeiro cartão');
+
+  await page.goto(`${baseUrl}/index.html`, { waitUntil: 'networkidle0' });
+
   await page.waitForSelector('[data-reviews-list] .review-card:nth-child(10)');
   const next = await page.$('[data-reviews-next]');
   await next.focus();
@@ -105,7 +116,7 @@ try {
   }));
   if (reviewState.scrollLeft <= beforeReview || !reviewState.focusStayed) failures.push(`avaliações: navegação inválida ${JSON.stringify(reviewState)}`);
 
-  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const reducedMotion = await page.$eval('.reveal', (element) => getComputedStyle(element).transitionDuration);
   if (reducedMotion !== '0s') failures.push(`movimento reduzido: transição ainda ativa (${reducedMotion})`);
   await page.close();

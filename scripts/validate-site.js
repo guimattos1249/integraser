@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const htmlFiles = ['index.html', 'colaboradores.html', 'identidade-corporativa.html'];
+const htmlFiles = ['index.html', 'servicos.html', 'colaboradores.html', 'quem-somos.html'];
 const errors = [];
 const results = [];
 
