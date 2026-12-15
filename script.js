@@ -124,6 +124,47 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
 
+const imageLightboxTriggers = [...document.querySelectorAll('[data-image-lightbox]')];
+let imageLightbox;
+let imageLightboxReturnFocus;
+
+const ensureImageLightbox = () => {
+  if (imageLightbox) return imageLightbox;
+
+  imageLightbox = document.createElement('dialog');
+  imageLightbox.className = 'image-lightbox';
+  imageLightbox.setAttribute('aria-label', 'Visualização ampliada da imagem');
+  imageLightbox.innerHTML = `
+    <img alt="" />
+    <button class="image-lightbox-close" type="button" aria-label="Fechar imagem ampliada">×</button>`;
+  document.body.append(imageLightbox);
+
+  imageLightbox.querySelector('.image-lightbox-close')?.addEventListener('click', () => imageLightbox.close());
+  imageLightbox.addEventListener('click', (event) => {
+    if (event.target === imageLightbox) imageLightbox.close();
+  });
+  imageLightbox.addEventListener('close', () => {
+    document.body.classList.remove('image-lightbox-open');
+    imageLightbox.querySelector('img')?.removeAttribute('src');
+    imageLightboxReturnFocus?.focus();
+    imageLightboxReturnFocus = null;
+  });
+
+  return imageLightbox;
+};
+
+imageLightboxTriggers.forEach((trigger) => trigger.addEventListener('click', () => {
+  const thumbnail = trigger.querySelector('img');
+  const fullImage = ensureImageLightbox().querySelector('img');
+  if (!thumbnail || !fullImage) return;
+
+  fullImage.src = trigger.dataset.fullSrc || thumbnail.currentSrc || thumbnail.src;
+  fullImage.alt = thumbnail.alt;
+  imageLightboxReturnFocus = trigger;
+  document.body.classList.add('image-lightbox-open');
+  imageLightbox.showModal();
+}));
+
 const accordionItems = [...document.querySelectorAll('[data-accordion] details')];
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const accordionAnimations = new WeakMap();
