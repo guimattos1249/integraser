@@ -169,6 +169,52 @@ const accordionItems = [...document.querySelectorAll('[data-accordion] details')
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const accordionAnimations = new WeakMap();
 
+const spacesCarousel = document.querySelector('[data-spaces-carousel]');
+const spacesPrev = document.querySelector('[data-spaces-prev]');
+const spacesNext = document.querySelector('[data-spaces-next]');
+
+const getSpacesCarouselMetrics = () => {
+  const card = spacesCarousel?.querySelector('.space-photo');
+  if (!spacesCarousel || !card) return { cardStep: 0, visibleCards: 0 };
+
+  const gap = Number.parseFloat(getComputedStyle(spacesCarousel).columnGap) || 0;
+  const cardWidth = card.getBoundingClientRect().width;
+  const cardStep = cardWidth ? cardWidth + gap : 0;
+  return {
+    cardStep,
+    visibleCards: cardStep ? Math.max(1, Math.round((spacesCarousel.clientWidth + gap) / cardStep)) : 0,
+  };
+};
+
+const scrollSpacesCarousel = (direction) => {
+  const { cardStep, visibleCards } = getSpacesCarouselMetrics();
+  if (!spacesCarousel || !cardStep) return;
+
+  const behavior = prefersReducedMotion.matches ? 'auto' : 'smooth';
+  const maximumScroll = spacesCarousel.scrollWidth - spacesCarousel.clientWidth;
+  const atStart = spacesCarousel.scrollLeft < 4;
+  const atEnd = spacesCarousel.scrollLeft >= maximumScroll - 4;
+
+  if (direction > 0 && atEnd) {
+    spacesCarousel.scrollTo({ left: 0, behavior });
+    return;
+  }
+  if (direction < 0 && atStart) {
+    spacesCarousel.scrollTo({ left: maximumScroll, behavior });
+    return;
+  }
+
+  spacesCarousel.scrollBy({ left: direction * cardStep * visibleCards, behavior });
+};
+
+spacesPrev?.addEventListener('click', () => scrollSpacesCarousel(-1));
+spacesNext?.addEventListener('click', () => scrollSpacesCarousel(1));
+spacesCarousel?.addEventListener('keydown', (event) => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  scrollSpacesCarousel(event.key === 'ArrowLeft' ? -1 : 1);
+});
+
 const animateAccordion = (detail, open) => {
   const summary = detail.querySelector('summary');
   if (!summary) return Promise.resolve();
