@@ -1,28 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- TODO antes de publicar: substitua DOMINIO-DO-SITE.example pelo domínio oficial em todas as URLs. -->
   <url>
-    <loc>https://DOMINIO-DO-SITE.example/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://www.espacointegraserguara.com.br/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://DOMINIO-DO-SITE.example/servicos.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.espacointegraserguara.com.br/servicos.html</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://DOMINIO-DO-SITE.example/colaboradores.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.espacointegraserguara.com.br/colaboradores.html</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://DOMINIO-DO-SITE.example/quem-somos.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.espacointegraserguara.com.br/quem-somos.html</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>

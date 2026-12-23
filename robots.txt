@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO antes de publicar: substitua DOMINIO-DO-SITE.example pelo domínio oficial.
-Sitemap: https://DOMINIO-DO-SITE.example/sitemap.xml
+Sitemap: https://www.espacointegraserguara.com.br/sitemap.xml
